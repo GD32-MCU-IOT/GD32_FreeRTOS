@@ -65,7 +65,7 @@ void HardFault_Handler(void)
     }
 }
 
-/*!
+/*! 
     \brief      this function handles external line 0 interrupt request
     \param[in]  none
     \param[out] none
@@ -78,9 +78,7 @@ void EXTI0_1_IRQHandler(void)
     if(RESET != exti_interrupt_flag_get(EXTI_0)) {
         exti_interrupt_flag_clear(EXTI_0);
         if(NULL != binary_semaphore) {
-            /* release binary semaphores. */
             xSemaphoreGiveFromISR(binary_semaphore, &xHigherPriorityTaskWoken);
-            /* make a task switch if necessary. */
             portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
         }
     }
