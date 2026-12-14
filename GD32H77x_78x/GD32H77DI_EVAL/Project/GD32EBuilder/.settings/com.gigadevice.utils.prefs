@@ -1,0 +1,9 @@
+buildtools.path=Tools/BuildTools/2.10-20180103-1919/bin
+eclipse.preferences.version=1
+ldfile.flash.length=9728
+ldfile.ram.Origin=0x24000000
+ldfile.ram.length=1152
+mcu.target=GD32H77DIWK7
+toolchain.name=GNU Tools for ARM Embedded Processors
+toolchain.path.1287942917=Tools/StdARMGCC15.2.1/bin
+toolchain.prefix=arm-none-eabi-
