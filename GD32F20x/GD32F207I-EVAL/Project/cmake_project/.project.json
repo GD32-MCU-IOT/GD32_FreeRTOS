@@ -1,0 +1,189 @@
+{
+  "projectname": "GD32F207I_FreeRTOS",
+  "mcu": "GD32F207IKT6",
+  "debug": {
+    "activeConfiguration": "Debug",
+    "configurations": [
+      {
+        "name": "Debug",
+        "probe": "gdlink",
+        "sn": "",
+        "cfg": [],
+        "interface": "swd",
+        "speed": 4000,
+        "svdFile": "GD32F20x.svd",
+        "elfFile": "build/GD32F20X/GD32F207I_FreeRTOS.elf",
+        "resetOnConnect": true,
+        "loadSymbolsOnly": false,
+        "freezePeripherals": false
+      }
+    ]
+  },
+  "scanExcludes": [
+    ".git/",
+    ".svn/",
+    ".vscode/"
+  ],
+  "ProjectActiveConfigurations": "GD32F20X",
+  "configurations": {
+    "GD32F20X": {
+      "targetProcessor": {
+        "armFamily": "cortex-m3",
+        "architecture": "None",
+        "instructionSet": "Thumb",
+        "floatABI": "None",
+        "fpuType": "None",
+        "otherTargetFlags": ""
+      },
+      "optimization": {
+        "level": "-Os",
+        "messageLength": true,
+        "signedChar": true,
+        "functionSections": true,
+        "dataSections": true,
+        "noCommon": false,
+        "pic": false,
+        "lto": false,
+        "otherFlags": ""
+      },
+      "warnings": {
+        "syntaxOnly": false,
+        "inhibitAll": false,
+        "werror": false,
+        "pedantic": false,
+        "pedanticErrors": false,
+        "wall": false,
+        "wextra": false,
+        "wunused": false,
+        "wuninitialized": false,
+        "wconversion": false,
+        "otherFlags": ""
+      },
+      "debugging": {
+        "level": "-g3",
+        "prof": false,
+        "gprof": false,
+        "otherFlags": ""
+      },
+      "outputFile": {
+        "list": true,
+        "dump": false,
+        "hex": true,
+        "bin": true,
+        "mot": false,
+        "size": true,
+        "objcopyFlags": "",
+        "objdumpFlags": "--source --all-headers --demangle --line-numbers --wide",
+        "sizeFlags": "--format=berkeley"
+      },
+      "buildSteps": {
+        "preBuild": {
+          "command": "",
+          "description": ""
+        },
+        "postBuild": {
+          "command": "",
+          "description": ""
+        }
+      },
+      "buildArtifact": {
+        "artifactType": "executable",
+        "artifactName": "${ProjName}",
+        "artifactExtension": "elf",
+        "outputPrefix": ""
+      },
+      "excludedFiles": [],
+      "compiler": {
+        "general": {
+          "cStandard": "-std=gnu11",
+          "otherFlags": ""
+        },
+        "preprocessor": {
+          "defines": [
+            "GD32F20X_CL",
+            "USE_STDPERIPH_DRIVER",
+            "GD_ECLIPSE_GCC"
+          ]
+        },
+        "includes": {
+          "includePaths": [
+            "../../../GD32F20x_Firmware_Library/CMSIS/GD/GD32F20x/Include",
+            "../../../GD32F20x_Firmware_Library/CMSIS",
+            "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Include",
+            "..",
+            "../../Utilities",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/include",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM3"
+          ],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      },
+      "linker": {
+        "general": {
+          "linkerScript": "gd32f20xxK_flash.ld",
+          "nostartfiles": false,
+          "nodefaultlibs": false,
+          "nostdlib": false,
+          "gcSections": true,
+          "stripAll": false
+        },
+        "libraries": {
+          "libs": [],
+          "searchPaths": [
+            "../../../GD32F20x_Firmware_Library/CMSIS/GD/GD32F20x/Source/GCC/Ld/"
+          ]
+        },
+        "miscellaneous": {
+          "linkerFlags": [],
+          "otherObjects": [],
+          "generateMap": true,
+          "crossReference": false,
+          "newlibNano": true,
+          "printfFloat": false,
+          "noSyscalls": true,
+          "otherFlags": "-Wl,--no-warn-rwx-segments"
+        }
+      },
+      "assembler": {
+        "preprocessor": {
+          "usePreprocessor": true,
+          "nostdinc": false
+        },
+        "miscellaneous": {
+          "assemblerFlags": "",
+          "generateListing": false,
+          "verbose": false,
+          "otherFlags": ""
+        },
+        "includes": {
+          "includePaths": [],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      }
+    }
+  },
+  "sourceFiles": [
+    "../gd32f20x_it.c",
+    "../main.c",
+    "../../../GD32F20x_Firmware_Library/CMSIS/GD/GD32F20x/Source/system_gd32f20x.c",
+    "../../Utilities/gd32f207i_eval.c",
+    "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Source/gd32f20x_exti.c",
+    "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Source/gd32f20x_gpio.c",
+    "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Source/gd32f20x_misc.c",
+    "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Source/gd32f20x_rcu.c",
+    "../../../GD32F20x_Firmware_Library/GD32F20x_standard_peripheral/Source/gd32f20x_usart.c",
+    "../../../GD32F20x_Firmware_Library/CMSIS/GD/GD32F20x/Source/GCC/startup_gd32f20x.S",
+    "../../../GD32F20x_Firmware_Library/CMSIS/GD/GD32F20x/Source/GCC/newlib/syscalls.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/croutine.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/event_groups.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/list.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/queue.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/stream_buffer.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/tasks.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/timers.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/MemMang/heap_4.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM3/port.c"
+  ]
+}
