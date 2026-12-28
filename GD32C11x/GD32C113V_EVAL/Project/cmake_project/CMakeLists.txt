@@ -8,19 +8,19 @@
 #
 # =============================================================================
 
-# ==== [mcudeva:auto] BEGIN project (hash:444d3903) ====
+# ==== [mcudeva:auto] BEGIN project (hash:d38d29d3) ====
 cmake_minimum_required(VERSION 3.20)
 
-project(Project C ASM)
+project(GD32C113V_EVAL C ASM)
 
-set(LINKER_SCRIPT gd32c11x_flash.ld)
+set(LINKER_SCRIPT gd32c11xxB_flash.ld)
 # ==== [mcudeva:auto] END project ====
 
 # ---- [mcudeva:user] BEGIN prologue — 用户自定义区，重新生成时保留，可自由修改 ----
 # 可在此设置前置变量 / option()，作用于后续所有自动区
 # ---- [mcudeva:user] END prologue ----
 
-# ==== [mcudeva:auto] BEGIN flags (hash:924ea126) ====
+# ==== [mcudeva:auto] BEGIN flags (hash:b1cf7514) ====
 # 编译参数
 set(MCU_FLAGS "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16")
 
@@ -31,8 +31,7 @@ set(CMAKE_C_FLAGS
 set(CMAKE_ASM_FLAGS "${MCU_FLAGS} -x assembler-with-cpp" CACHE STRING "" FORCE)
 
 # 各配置编译标志（按 CMAKE_BUILD_TYPE 自动叠加）
-set(CMAKE_C_FLAGS_DEBUG "-O0 -g3" CACHE STRING "" FORCE)
-set(CMAKE_C_FLAGS_RELEASE "-O0 -g" CACHE STRING "" FORCE)
+set(CMAKE_C_FLAGS_GD32C11X "-O0 -g3" CACHE STRING "" FORCE)
 
 set(CMAKE_EXE_LINKER_FLAGS
     "${MCU_FLAGS} \
@@ -42,12 +41,12 @@ set(CMAKE_EXE_LINKER_FLAGS
      -Wl,-Map=${PROJECT_NAME}.map \
      --specs=nano.specs \
      --specs=nosys.specs \
-     -L${CMAKE_SOURCE_DIR}/ldscripts \
+     -L${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Source/GCC/Ld \
      -Wl,--no-warn-rwx-segments"
     CACHE STRING "" FORCE)
 
 if(NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
+    set(CMAKE_BUILD_TYPE GD32C11X CACHE STRING "Build type" FORCE)
 endif()
 
 # ==== [mcudeva:auto] END flags ====
@@ -56,12 +55,11 @@ endif()
 # 可在此追加编译/链接选项，例如 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall")
 # ---- [mcudeva:user] END flags ----
 
-# ==== [mcudeva:auto] BEGIN definitions (hash:53719dad) ====
+# ==== [mcudeva:auto] BEGIN definitions (hash:b3cb9fdb) ====
 # 预处理器宏定义
 add_compile_definitions(
-    GD32C11X
-    GD_ECLIPSE_GCC
     USE_STDPERIPH_DRIVER
+    GD32C11X
 )
 # ==== [mcudeva:auto] END definitions ====
 
@@ -69,7 +67,7 @@ add_compile_definitions(
 # 可在此追加宏定义，例如 add_compile_definitions(MY_FLAG=1)
 # ---- [mcudeva:user] END definitions ----
 
-# ==== [mcudeva:auto] BEGIN includes (hash:4f718a79) ====
+# ==== [mcudeva:auto] BEGIN includes (hash:0ca67aef) ====
 # 头文件路径
 set(INC_DIRS
     ${CMAKE_SOURCE_DIR}/..
@@ -77,7 +75,6 @@ set(INC_DIRS
     ${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Include
     ${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Include
     ${CMAKE_SOURCE_DIR}/../../Utilities
-    ${CMAKE_SOURCE_DIR}/../../Utilities/LCD_Commom
     ${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/include
     ${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM4F
 )
@@ -87,12 +84,12 @@ set(INC_DIRS
 # 可在此追加头文件路径，例如 list(APPEND INC_DIRS ${CMAKE_SOURCE_DIR}/my_inc)
 # ---- [mcudeva:user] END includes ----
 
-# ==== [mcudeva:auto] BEGIN sources (hash:4ef6ce73) ====
+# ==== [mcudeva:auto] BEGIN sources (hash:a38a05c3) ====
 # 源文件列表
 set(SOURCES)
 list(APPEND SOURCES
-    "${CMAKE_SOURCE_DIR}/../main.c"
     "${CMAKE_SOURCE_DIR}/../gd32c11x_it.c"
+    "${CMAKE_SOURCE_DIR}/../main.c"
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Source/system_gd32c11x.c"
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Source/gd32c11x_adc.c"
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Source/gd32c11x_bkp.c"
@@ -116,9 +113,8 @@ list(APPEND SOURCES
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Source/gd32c11x_timer.c"
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Source/gd32c11x_usart.c"
     "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/GD32C11x_standard_peripheral/Source/gd32c11x_wwdgt.c"
+    "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Source/GCC/startup_gd32c11x.S"
     "${CMAKE_SOURCE_DIR}/../../Utilities/gd32c113v_eval.c"
-    "${CMAKE_SOURCE_DIR}/../../Utilities/gd32c113v_lcd_eval.c"
-    "${CMAKE_SOURCE_DIR}/../../Utilities/LCD_Commom/lcd_font.c"
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/croutine.c"
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/event_groups.c"
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/list.c"
@@ -128,16 +124,13 @@ list(APPEND SOURCES
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/timers.c"
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/MemMang/heap_4.c"
     "${CMAKE_SOURCE_DIR}/../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM4F/port.c"
-    "${CMAKE_SOURCE_DIR}/gcc_startup/startup_gd32c11x.S"
+    "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Source/GCC/newlib/syscalls.c"
 )
 
 # ==== [mcudeva:auto] END sources ====
 
 # ---- [mcudeva:user] BEGIN sources — 用户自定义区，重新生成时保留，可自由修改 ----
 # 可在此增删源文件，例如 list(APPEND SOURCES ${CMAKE_SOURCE_DIR}/my/extra.c)
-list(APPEND SOURCES
-    "${CMAKE_SOURCE_DIR}/../../../GD32C11x_Firmware_Library/CMSIS/GD/GD32C11x/Source/GCC/newlib/syscalls.c"
-)
 # ---- [mcudeva:user] END sources ----
 
 # ==== [mcudeva:auto] BEGIN target (hash:57a9b457) ====

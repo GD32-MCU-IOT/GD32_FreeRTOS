@@ -12,28 +12,17 @@
       }
     },
     {
-      "name": "Debug",
+      "name": "GD32C11X",
       "inherits": "base",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
-    },
-    {
-      "name": "Release",
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "GD32C11X"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "Debug",
-      "configurePreset": "Debug"
-    },
-    {
-      "name": "Release",
-      "configurePreset": "Release"
+      "name": "GD32C11X",
+      "configurePreset": "GD32C11X"
     }
   ]
 }
