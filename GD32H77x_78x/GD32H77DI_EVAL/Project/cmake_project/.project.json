@@ -1,0 +1,245 @@
+{
+  "projectname": "GD32H77DI_EVAL",
+  "mcu": "GD32H77DIWK7",
+  "debug": {
+    "activeConfiguration": "Debug",
+    "configurations": [
+      {
+        "name": "Debug",
+        "probe": "gdlink",
+        "sn": "",
+        "cfg": [],
+        "interface": "swd",
+        "speed": 4000,
+        "svdFile": "GD32H77x_78x.svd",
+        "elfFile": "build/GD32H77DI_EVAL/GD32H77DI_EVAL.elf",
+        "resetOnConnect": true,
+        "loadSymbolsOnly": false,
+        "freezePeripherals": false
+      }
+    ]
+  },
+  "scanExcludes": [
+    ".git/",
+    ".svn/"
+  ],
+  "ProjectActiveConfigurations": "GD32H77DI_EVAL",
+  "configurations": {
+    "GD32H77DI_EVAL": {
+      "targetProcessor": {
+        "armFamily": "cortex-m7",
+        "architecture": "None",
+        "instructionSet": "Thumb",
+        "floatABI": "softfp",
+        "fpuType": "fpv5-d16",
+        "otherTargetFlags": ""
+      },
+      "optimization": {
+        "level": "-Os",
+        "messageLength": true,
+        "signedChar": true,
+        "functionSections": true,
+        "dataSections": true,
+        "noCommon": false,
+        "pic": false,
+        "lto": false,
+        "otherFlags": ""
+      },
+      "warnings": {
+        "syntaxOnly": false,
+        "inhibitAll": false,
+        "werror": false,
+        "pedantic": false,
+        "pedanticErrors": false,
+        "wall": false,
+        "wextra": false,
+        "wunused": false,
+        "wuninitialized": false,
+        "wconversion": false,
+        "otherFlags": ""
+      },
+      "debugging": {
+        "level": "-g3",
+        "prof": false,
+        "gprof": false,
+        "otherFlags": ""
+      },
+      "outputFile": {
+        "list": true,
+        "dump": false,
+        "hex": true,
+        "bin": true,
+        "mot": false,
+        "size": true,
+        "objcopyFlags": "",
+        "objdumpFlags": "--source --all-headers --demangle --line-numbers --wide",
+        "sizeFlags": "--format=berkeley"
+      },
+      "buildSteps": {
+        "preBuild": {
+          "command": "",
+          "description": ""
+        },
+        "postBuild": {
+          "command": "",
+          "description": ""
+        }
+      },
+      "buildArtifact": {
+        "artifactType": "executable",
+        "artifactName": "${ProjName}",
+        "artifactExtension": "elf",
+        "outputPrefix": ""
+      },
+      "excludedFiles": [],
+      "compiler": {
+        "general": {
+          "cStandard": "-std=gnu11",
+          "otherFlags": ""
+        },
+        "preprocessor": {
+          "defines": [
+            "USE_STDPERIPH_DRIVER",
+            "GD32H77DXW",
+            "FW_DEBUG_ERR_REPORT"
+          ]
+        },
+        "includes": {
+          "includePaths": [
+            "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Include",
+            "../../../GD32H77x_78x_Firmware_Library/CMSIS",
+            "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Include",
+            "..",
+            "../../Utilities",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/include",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM4F"
+          ],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      },
+      "linker": {
+        "general": {
+          "linkerScript": "gd32h77x_78x_xW_flash.ld",
+          "nostartfiles": false,
+          "nodefaultlibs": false,
+          "nostdlib": false,
+          "gcSections": true,
+          "stripAll": false
+        },
+        "libraries": {
+          "libs": [],
+          "searchPaths": [
+            "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Source/GCC/Ld/"
+          ]
+        },
+        "miscellaneous": {
+          "linkerFlags": [],
+          "otherObjects": [],
+          "generateMap": true,
+          "crossReference": false,
+          "newlibNano": true,
+          "printfFloat": false,
+          "noSyscalls": true,
+          "otherFlags": "-Wl,--no-warn-rwx-segments"
+        }
+      },
+      "assembler": {
+        "preprocessor": {
+          "usePreprocessor": true,
+          "nostdinc": false
+        },
+        "miscellaneous": {
+          "assemblerFlags": "",
+          "generateListing": false,
+          "verbose": false,
+          "otherFlags": ""
+        },
+        "includes": {
+          "includePaths": [],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      }
+    }
+  },
+  "sourceFiles": [
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/croutine.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/event_groups.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/MemMang/heap_4.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/list.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/queue.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/stream_buffer.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/tasks.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/timers.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM4F/port.c",
+    "../gd32h77x_78x_it.c",
+    "../main.c",
+    "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Source/gd32h77x_78x_err_report.c",
+    "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Source/system_gd32h77x_78x.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_adc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_can.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_cau.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_cau_aes.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_cmp.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_cpdm.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_crc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_ctc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_dac.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_dbg.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_dci.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_dma.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_dsi.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edim_afmt.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edim_biss.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edim_endat.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edim_hdsl.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edim_tfmt.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_edout.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_enet.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_esc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_exmc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_exti.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_fac.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_fft.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_fwdgt.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_gpio.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_gpsi.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_hau.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_hau_sha_md5.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_hpdf.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_hwsem.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_i2c.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_ipa.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_lpdts.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_mdio.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_mdma.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_misc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_nvmc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_ospi.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_ospim.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_pkcau.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_pmu.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rameccmu.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rcu.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rdcm.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rspdif.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rtc.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_rtdec.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_sai.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_sdio.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_spi.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_syscfg.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_timer.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_tli.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_tmu.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_trigsel.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_trng.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_usart.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_vref.c",
+    "../../../GD32H77x_78x_Firmware_Library/GD32H77x_78x_standard_peripheral/Source/gd32h77x_78x_wwdgt.c",
+    "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Source/GCC/startup_gd32h77x_78x.S",
+    "../../Utilities/gd32h77di_eval.c",
+    "../../../GD32H77x_78x_Firmware_Library/CMSIS/GD/GD32H77x_78x/Source/GCC/newlib/syscalls.c"
+  ]
+}
