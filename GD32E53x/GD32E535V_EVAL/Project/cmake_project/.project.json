@@ -1,0 +1,219 @@
+{
+  "projectname": "GD32E535V_EVAL",
+  "mcu": "GD32E535VET7",
+  "debug": {
+    "activeConfiguration": "Debug",
+    "configurations": [
+      {
+        "name": "Debug",
+        "probe": "gdlink",
+        "sn": "",
+        "cfg": [],
+        "interface": "swd",
+        "speed": 4000,
+        "svdFile": "GD32E53x.svd",
+        "elfFile": "build/GD32E535V_EVAL/GD32E535V_EVAL.elf",
+        "resetOnConnect": true,
+        "loadSymbolsOnly": false,
+        "freezePeripherals": false
+      }
+    ]
+  },
+  "scanExcludes": [
+    ".git/",
+    ".svn/",
+    ".vscode/"
+  ],
+  "ProjectActiveConfigurations": "GD32E535V_EVAL",
+  "configurations": {
+    "GD32E535V_EVAL": {
+      "targetProcessor": {
+        "armFamily": "cortex-m33",
+        "architecture": "None",
+        "instructionSet": "Thumb",
+        "floatABI": "hard",
+        "fpuType": "fpv5-sp-d16",
+        "otherTargetFlags": ""
+      },
+      "optimization": {
+        "level": "-Os",
+        "messageLength": true,
+        "signedChar": true,
+        "functionSections": true,
+        "dataSections": true,
+        "noCommon": false,
+        "pic": false,
+        "lto": false,
+        "otherFlags": ""
+      },
+      "warnings": {
+        "syntaxOnly": false,
+        "inhibitAll": false,
+        "werror": false,
+        "pedantic": false,
+        "pedanticErrors": false,
+        "wall": false,
+        "wextra": false,
+        "wunused": false,
+        "wuninitialized": false,
+        "wconversion": false,
+        "otherFlags": ""
+      },
+      "debugging": {
+        "level": "-g3",
+        "prof": false,
+        "gprof": false,
+        "otherFlags": ""
+      },
+      "outputFile": {
+        "list": true,
+        "dump": false,
+        "hex": true,
+        "bin": true,
+        "mot": false,
+        "size": true,
+        "objcopyFlags": "",
+        "objdumpFlags": "--source --all-headers --demangle --line-numbers --wide",
+        "sizeFlags": "--format=berkeley"
+      },
+      "buildSteps": {
+        "preBuild": {
+          "command": "",
+          "description": ""
+        },
+        "postBuild": {
+          "command": "",
+          "description": ""
+        }
+      },
+      "buildArtifact": {
+        "artifactType": "executable",
+        "artifactName": "${ProjName}",
+        "artifactExtension": "elf",
+        "outputPrefix": ""
+      },
+      "excludedFiles": [],
+      "compiler": {
+        "general": {
+          "cStandard": "-std=gnu11",
+          "otherFlags": ""
+        },
+        "preprocessor": {
+          "defines": [
+            "USE_STDPERIPH_DRIVER",
+            "GD32E535",
+            "GD32E53X",
+            "FW_DEBUG_ERR_REPORT"
+          ]
+        },
+        "includes": {
+          "includePaths": [
+            "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Include",
+            "../../../GD32E53x_Firmware_Library/CMSIS",
+            "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Include",
+            "..",
+            "../../Utilities",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/include",
+            "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM33_NTZ/non_secure"
+          ],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      },
+      "linker": {
+        "general": {
+          "linkerScript": "gd32e535xE_flash.ld",
+          "nostartfiles": false,
+          "nodefaultlibs": false,
+          "nostdlib": false,
+          "gcSections": true,
+          "stripAll": false
+        },
+        "libraries": {
+          "libs": [],
+          "searchPaths": [
+            "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Source/GCC/Ld/"
+          ]
+        },
+        "miscellaneous": {
+          "linkerFlags": [],
+          "otherObjects": [],
+          "generateMap": true,
+          "crossReference": false,
+          "newlibNano": true,
+          "printfFloat": false,
+          "noSyscalls": true,
+          "otherFlags": "-Wl,--no-warn-rwx-segments"
+        }
+      },
+      "assembler": {
+        "preprocessor": {
+          "usePreprocessor": true,
+          "nostdinc": false
+        },
+        "miscellaneous": {
+          "assemblerFlags": "",
+          "generateListing": false,
+          "verbose": false,
+          "otherFlags": ""
+        },
+        "includes": {
+          "includePaths": [],
+          "systemPaths": [],
+          "includeFiles": []
+        }
+      }
+    }
+  },
+  "sourceFiles": [
+    "../gd32e53x_it.c",
+    "../main.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/croutine.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/event_groups.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/MemMang/heap_4.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/list.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/queue.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/stream_buffer.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/tasks.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/timers.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM33_NTZ/non_secure/mpu_wrappers_v2_asm.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM33_NTZ/non_secure/port.c",
+    "../../../../Middleware/Third_Party/FreeRTOS-Kernel-11.2.0/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c",
+    "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Source/gd32e53x_err_report.c",
+    "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Source/system_gd32e53x.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_adc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_can.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_cau.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_cmp.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_crc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_ctc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_dac.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_dbg.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_dcache.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_dma.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_exmc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_exti.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_fmc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_fwdgt.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_gpio.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_hau.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_i2c.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_icache.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_misc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_ospi.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_pmu.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_rcu.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_rtc.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_sdio.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_spi.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_syscfg.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_timer.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_trigsel.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_trng.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_usart.c",
+    "../../../GD32E53x_Firmware_Library/GD32E53x_standard_peripheral/Source/gd32e53x_wwdgt.c",
+    "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Source/GCC/startup_gd32e53x.S",
+    "../../Utilities/gd32e535v_eval.c",
+    "../../../GD32E53x_Firmware_Library/CMSIS/GD/GD32E53x/Source/GCC/newlib/syscalls.c"
+  ]
+}
